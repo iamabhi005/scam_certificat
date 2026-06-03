@@ -1,12 +1,14 @@
 "use client"
 
 import { useState } from 'react';
-import { Upload, Link as LinkIcon, FileText, AlertCircle, CheckCircle, ShieldAlert, Zap, Search } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { Upload, Link as LinkIcon, FileText, AlertCircle, CheckCircle, ShieldAlert, Zap, Search, Download, Flag } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 type ScanMode = 'text' | 'file' | 'url';
 
 export default function ScanTool() {
+    const router = useRouter();
     const [mode, setMode] = useState<ScanMode>('text');
     const [isScanning, setIsScanning] = useState(false);
     const [result, setResult] = useState<any>(null);
@@ -121,6 +123,7 @@ export default function ScanTool() {
                                     type="file"
                                     className="absolute inset-0 opacity-0 cursor-pointer"
                                     onChange={(e) => setFile(e.target.files?.[0] || null)}
+                                    accept=".pdf,.png,.jpg,.jpeg"
                                 />
                                 <Upload className="h-12 w-12 text-blue-600 mb-4" />
                                 <p className="text-lg font-medium mb-1">
@@ -237,11 +240,36 @@ export default function ScanTool() {
                         </div>
 
                         <div className="flex gap-4">
-                            <button className="flex-1 py-3 px-6 bg-[var(--card)] border border-[var(--border)] rounded-xl font-bold hover:bg-[var(--border)] transition-all">
-                                Download PDF Report
+                            <button
+                                onClick={() => {
+                                    const text = [
+                                        `ScamGuard Scan Report`,
+                                        `Score: ${result.score}/100`,
+                                        `Category: ${result.category}`,
+                                        ``,
+                                        `Findings:`,
+                                        ...(result.reasons || []).map((r: string) => `• ${r}`),
+                                        ``,
+                                        `AI Analysis:`,
+                                        result.ai_analysis,
+                                    ].join('\n');
+                                    const blob = new Blob([text], { type: 'text/plain' });
+                                    const url = URL.createObjectURL(blob);
+                                    const a = document.createElement('a');
+                                    a.href = url;
+                                    a.download = `scamguard-report-${Date.now()}.txt`;
+                                    a.click();
+                                    URL.revokeObjectURL(url);
+                                }}
+                                className="flex-1 py-3 px-6 bg-[var(--card)] border border-[var(--border)] rounded-xl font-bold hover:bg-[var(--border)] transition-all flex items-center justify-center gap-2"
+                            >
+                                <Download className="h-4 w-4" /> Download Report
                             </button>
-                            <button className="flex-1 py-3 px-6 bg-red-600 text-white rounded-xl font-bold hover:bg-red-700 transition-all">
-                                Report this Scam
+                            <button
+                                onClick={() => router.push('/reports')}
+                                className="flex-1 py-3 px-6 bg-red-600 text-white rounded-xl font-bold hover:bg-red-700 transition-all flex items-center justify-center gap-2"
+                            >
+                                <Flag className="h-4 w-4" /> Report this Scam
                             </button>
                         </div>
                     </motion.div>

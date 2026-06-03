@@ -5,7 +5,7 @@ from sklearn.linear_model import LogisticRegression
 import pickle
 import os
 
-# Mock Dataset
+# Mock Dataset (Expanded for better accuracy)
 DATA = [
     ("We are looking for interns for our company. You need to pay 5000 for registration fee.", 1),
     ("Congratulations! You are selected. Pay 2000 for security deposit for laptop.", 1),
@@ -17,6 +17,12 @@ DATA = [
     ("Full-time position available for HR Manager. 5+ years experience required.", 0),
     ("Earn money by clicking links. Daily payout guaranteed.", 1),
     ("Official internship offer from Tech Corp. No fees required.", 0),
+    ("This is to certify that Abhishek Patel has successfully completed an internship as a Web Developer.", 0),
+    ("Certificate of Completion. Awarded for successful participation in the summer training program.", 0),
+    ("Internship Certificate. We proudly present this certificate for the successful completion of your internship.", 0),
+    ("Hi, thank you for applying. We've reviewed your resume and would like to schedule an interview.", 0),
+    ("Your resume has been shortlisted. Pay document verification fee to guarantee placement.", 1),
+    ("Urgent hiring! No interview required! Direct selection for Data Entry. Send 1000 INR.", 1)
 ]
 
 def train_scam_model():

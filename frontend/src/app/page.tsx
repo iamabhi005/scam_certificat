@@ -1,6 +1,7 @@
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { ArrowRight, ShieldCheck, Zap, Globe, MessageSquare, FileCheck } from 'lucide-react';
+import Link from 'next/link';
 
 export default function LandingPage() {
   return (
@@ -72,7 +73,7 @@ export default function LandingPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="card group hover:border-blue-500/50">
+            <Link href="/dashboard" className="card group hover:border-blue-500/50 block">
               <div className="h-12 w-12 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center text-blue-600 mb-6 transition-transform group-hover:scale-110">
                 <FileCheck className="h-6 w-6" />
               </div>
@@ -80,9 +81,9 @@ export default function LandingPage() {
               <p className="text-[var(--secondary)] leading-relaxed">
                 Upload offer letters. We extract text and analyze headers, signatures, and fine print for red flags.
               </p>
-            </div>
+            </Link>
 
-            <div className="card group hover:border-blue-500/50">
+            <Link href="/dashboard" className="card group hover:border-blue-500/50 block">
               <div className="h-12 w-12 bg-indigo-100 dark:bg-indigo-900/30 rounded-xl flex items-center justify-center text-indigo-600 mb-6 transition-transform group-hover:scale-110">
                 <ShieldCheck className="h-6 w-6" />
               </div>
@@ -90,9 +91,9 @@ export default function LandingPage() {
               <p className="text-[var(--secondary)] leading-relaxed">
                 Our scikit-learn model identifies patterns common in thousands of verified scam job descriptions.
               </p>
-            </div>
+            </Link>
 
-            <div className="card group hover:border-blue-500/50">
+            <Link href="/dashboard" className="card group hover:border-blue-500/50 block">
               <div className="h-12 w-12 bg-amber-100 dark:bg-amber-900/30 rounded-xl flex items-center justify-center text-amber-600 mb-6 transition-transform group-hover:scale-110">
                 <Zap className="h-6 w-6" />
               </div>
@@ -100,9 +101,9 @@ export default function LandingPage() {
               <p className="text-[var(--secondary)] leading-relaxed">
                 Take a screenshot of a WhatsApp or Telegram job offer. We'll read the text and give you a verdict.
               </p>
-            </div>
+            </Link>
 
-            <div className="card group hover:border-blue-500/50">
+            <Link href="/dashboard" className="card group hover:border-blue-500/50 block">
               <div className="h-12 w-12 bg-emerald-100 dark:bg-emerald-900/30 rounded-xl flex items-center justify-center text-emerald-600 mb-6 transition-transform group-hover:scale-110">
                 <Globe className="h-6 w-6" />
               </div>
@@ -110,9 +111,9 @@ export default function LandingPage() {
               <p className="text-[var(--secondary)] leading-relaxed">
                 We compare HR emails against verified company domains to detect spoofing and impersonation.
               </p>
-            </div>
+            </Link>
 
-            <div className="card group hover:border-blue-500/50">
+            <Link href="/chatbot" className="card group hover:border-blue-500/50 block">
               <div className="h-12 w-12 bg-rose-100 dark:bg-rose-900/30 rounded-xl flex items-center justify-center text-rose-600 mb-6 transition-transform group-hover:scale-110">
                 <MessageSquare className="h-6 w-6" />
               </div>
@@ -120,9 +121,9 @@ export default function LandingPage() {
               <p className="text-[var(--secondary)] leading-relaxed">
                 Get a detailed breakdown from Google Gemini explaining exactly why a message is suspicious.
               </p>
-            </div>
+            </Link>
 
-            <div className="card group hover:border-blue-500/50">
+            <Link href="/reports" className="card group hover:border-blue-500/50 block">
               <div className="h-12 w-12 bg-sky-100 dark:bg-sky-900/30 rounded-xl flex items-center justify-center text-sky-600 mb-6 transition-transform group-hover:scale-110">
                 <ArrowRight className="h-6 w-6" />
               </div>
@@ -130,7 +131,7 @@ export default function LandingPage() {
               <p className="text-[var(--secondary)] leading-relaxed">
                 Access a community-driven database of known scam companies and suspicious recruiting patterns.
               </p>
-            </div>
+            </Link>
           </div>
         </div>
       </section>

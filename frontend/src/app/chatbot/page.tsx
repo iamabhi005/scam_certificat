@@ -94,10 +94,18 @@ export default function ChatbotPage() {
                 body: formData,
             });
             const data = await res.json();
+
+            let replyContent = "Sorry, I couldn't process that. Please try again.";
+            if (res.ok && data.reply) {
+                replyContent = data.reply;
+            } else if (!res.ok && data.detail) {
+                replyContent = `⚠️ **Error:** ${Array.isArray(data.detail) ? data.detail[0].msg : data.detail}`;
+            }
+
             const botMsg: Message = {
                 id: Date.now() + 1,
                 role: 'bot',
-                content: data.reply || "Sorry, I couldn't process that. Please try again.",
+                content: replyContent,
                 timestamp: new Date(),
             };
             setMessages(prev => [...prev, botMsg]);

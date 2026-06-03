@@ -55,16 +55,24 @@ async def scan_file(
 
     file_bytes = await file.read()
 
-    if file.filename.endswith(".pdf"):
+    content_type = file.content_type
+    filename = file.filename.lower() if file.filename else "unknown_file"
+
+    if filename.endswith(".pdf") or content_type == "application/pdf":
         content = extract_text_from_pdf(file_bytes)
         file_type = "pdf"
-    elif file.filename.lower().endswith((".png", ".jpg", ".jpeg")):
+    elif filename.endswith((".png", ".jpg", ".jpeg")) or (content_type and content_type.startswith("image/")):
         content = ocr_engine.extract_text(file_bytes)
-        file_type = "screenshot"
+        file_type = "image"
     else:
-        raise HTTPException(status_code=400, detail="Unsupported file type. Please upload PDF, PNG, or JPG.")
+        raise HTTPException(
+            status_code=400, 
+            detail=f"Unsupported file type '{filename}'. Please upload a valid PDF or Image."
+        )
 
-    if not content or content.startswith("Error"):
+    if not content.strip() and file_type == "pdf":
+        raise HTTPException(status_code=422, detail="No readable text found in this PDF. If it's a scanned document, please upload a screenshot (PNG/JPG) instead.")
+    elif not content or content.startswith("Error"):
         raise HTTPException(status_code=422, detail=f"Could not extract text from file: {content}")
 
     result = await calculate_risk_score(content, email, website, file_type)

@@ -17,3 +17,4 @@ python-dotenv
 python-multipart
 aiofiles
 jinja2
+opencv-python-headless

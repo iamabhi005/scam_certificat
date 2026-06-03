@@ -39,14 +39,21 @@ async def calculate_risk_score(
     final_score = (heuristic_score * 0.4) + (ml_score * 0.6)
     final_score = min(max(final_score, 0), 100)
     
-    # 5. Risk Category
+    # 5. Certificate Detection Heuristic (Prevent False Positives on Certificates)
+    content_lower = content.lower()
+    certificate_keywords = ["certificate of completion", "this is to certify", "has successfully completed", "internship certificate"]
+    if any(cert_kw in content_lower for cert_kw in certificate_keywords):
+        final_score = max(final_score - 40, 0)  # Heavily reduce score for certificates
+        reasons.append("Detected certificate format (looks like a valid completion record).")
+
+    # 6. Risk Category
     category = "Low Risk"
     if final_score > 60:
         category = "High Risk"
     elif final_score > 30:
         category = "Medium Risk"
         
-    # 6. Deep AI Analysis (Gemini)
+    # 7. Deep AI Analysis (Gemini)
     # We trigger this only if score is above a threshold or requested
     ai_analysis = await gemini_client.analyze_offer(content, input_type)
     

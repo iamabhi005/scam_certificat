@@ -20,7 +20,7 @@ def check_email_suspicion(email: str, company_website: str = None) -> Tuple[int,
     domain = email.split("@")[-1].lower()
     
     if domain in FREE_EMAIL_PROVIDERS:
-        return 40, f"Uses a free email provider ({domain}), which is uncommon for official HR communications."
+        return 25, f"Uses a free email provider ({domain}), which is uncommon for most corporate HRs (though valid for some startups)."
     
     if company_website:
         # Extract domain from website
